@@ -1,3 +1,4 @@
+
 import swaggerJsdoc from "swagger-jsdoc";
 
 const options = {
@@ -23,7 +24,10 @@ This API allows users to:
     servers: [
       {
         url: process.env.API_URL || "http://localhost:310",
-        description: "API Server"
+        description:
+          process.env.NODE_ENV === "production"
+            ? "Production Server (Render)"
+            : "Local Development Server"
       }
     ],
 
@@ -39,7 +43,6 @@ This API allows users to:
     }
   },
 
-  // Swagger reads API documentation from route files
   apis: ["./routes/*.js"]
 };
 

@@ -171,7 +171,11 @@ app.listen(PORT, () => {
   console.log("=================================");
   console.log("🚀 Personal Finance Tracker API");
   console.log(`✅ Server running on port ${PORT}`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV || "development"}`);
-  console.log(`📚 Swagger Docs: http://localhost:${PORT}/docs`);
-  console.log("=================================");
+  console.log(`🌍 Environment: ${process.env.NODE_ENV || "production"}`);
+ console.log(
+  `📚 Swagger Docs: ${
+    process.env.API_URL || `http://localhost:${PORT}`
+  }/docs`
+);
+  
 });
