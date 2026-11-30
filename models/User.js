@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema(
       required: [true, "Name is required"],
       trim: true,
       minlength: [2, "Name must be at least 2 characters"],
-      maxlength: [50, "Name cannot exceed 50 characters"]
+      maxlength: [50, "Name cannot exceed 50 characters"],
     },
 
     // User's email address
@@ -21,40 +21,42 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
- match: [
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-    "Please provide a valid email address"
-  ]
-
+      match: [
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        "Please provide a valid email address",
+      ],
     },
 
-
-// User's password
-password: {
-  type: String,
-  required: [true, "Password is required"],
-  minlength: [8, "Password must be at least 8 characters"],
-  maxlength: [64, "Password cannot exceed 64 characters"],
-  select: false
-},
-
+    // User's password
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+      minlength: [8, "Password must be at least 8 characters"],
+      maxlength: [64, "Password cannot exceed 64 characters"],
+      select: false,
+    },
 
     // User's account role
     role: {
       type: String,
       enum: ["user", "admin"],
-      default: "user"
+      default: "user",
     },
 
     // User's profile picture
-    profilePicture: {
-      type: String,
-      default: "",
-        maxlength: [500, "Profile picture URL is too long"]
-    }
+    profileImage: {
+      url: {
+        type: String,
+        default: null,
+      },
+      fileId: {
+        type: String,
+        default: null,
+      },
+    },
   },
   {
-    timestamps: true
+    timestamps: true,
   }
 );
 
